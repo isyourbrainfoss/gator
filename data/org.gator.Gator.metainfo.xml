@@ -60,6 +60,11 @@
   <content_rating type="oars-1.1" />
   
   <releases>
+    <release version="1.6.6" date="2026-11-30">
+      <description>
+        <p>Phosh shows Gator in the default app drawer. Software centres can display screenshots from reachable HTTPS URLs.</p>
+      </description>
+    </release>
     <release version="1.6.5" date="2026-11-30">
       <description>
         <p>Bundled croc 11.6.7 (bugfixes and dependency updates; no send/receive flag or output breaking changes).</p>

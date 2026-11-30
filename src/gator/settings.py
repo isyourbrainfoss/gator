@@ -29,9 +29,9 @@ APP_VERSION = "1.6.4"
 CROC_BINARY = "croc"
 # Flatpak archive pin. About prefers the running `croc --version` and
 # falls back to this when the binary is missing or the probe fails.
-BUNDLED_CROC_VERSION = "11.6.6"
+BUNDLED_CROC_VERSION = "11.6.7"
 
-# Bare version from the last successful `croc --version` (for example "11.6.6").
+# Bare version from the last successful `croc --version` (for example "11.6.7").
 _runtime_croc_version: str | None = None
 
 _CROC_VERSION_OUTPUT_RE = re.compile(
@@ -115,7 +115,7 @@ DEFAULTS: dict[str, Any] = {
 def parse_croc_version_output(output: str) -> str | None:
     """Return the bare version from ``croc --version`` text, or None.
 
-    ``croc version v11.6.6`` and ``croc version 11.6.6`` both yield ``11.6.6``.
+    ``croc version v11.6.7`` and ``croc version 11.6.7`` both yield ``11.6.7``.
     """
     if not output:
         return None
@@ -135,7 +135,7 @@ def _bare_croc_version(version: str) -> str | None:
 def set_runtime_croc_version(version: str | None) -> None:
     """Remember the version reported by the croc binary currently on PATH.
 
-    Accepts a bare ``11.6.6`` / ``v11.6.6`` or a full ``croc --version`` line.
+    Accepts a bare ``11.6.7`` / ``v11.6.7`` or a full ``croc --version`` line.
     Pass None (or unparseable text) to clear the cache so About uses the pin.
     """
     global _runtime_croc_version
@@ -152,7 +152,7 @@ def get_runtime_croc_version() -> str | None:
 
 
 def format_croc_version_label(version: str | None = None) -> str:
-    """Visible About label such as ``croc v11.6.6``.
+    """Visible About label such as ``croc v11.6.7``.
 
     *version* may be omitted (use the runtime cache), a bare version, or the
     full ``croc --version`` text. Missing or unparseable input uses the pin.

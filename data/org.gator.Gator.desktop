@@ -13,3 +13,4 @@ StartupNotify=true
 StartupWMClass=org.gator.Gator
 SingleMainWindow=true
 X-GNOME-UsesNotifications=true
+X-Purism-FormFactor=Workstation;Mobile;

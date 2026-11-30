@@ -31,19 +31,17 @@
   </provides>
   
   <screenshots>
-    <!-- Replace with real screenshots before Flathub submission.
-         Recommended size: 1600x900 or 1200x675 PNG, hosted publicly. -->
     <screenshot type="default">
-      <image>https://raw.githubusercontent.com/isyourbrainfoss/gator/main/data/screenshots/send-page.png</image>
-      <caption>Send files, folders, and text with drag-and-drop simplicity</caption>
+      <image>https://isyourbrainfoss.github.io/gator/images/send-files-light.jpg</image>
+      <caption>Send files, folders and text</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/isyourbrainfoss/gator/main/data/screenshots/receive-page.png</image>
-      <caption>Receive transfers using codes or QR scanning</caption>
+      <image>https://isyourbrainfoss.github.io/gator/images/send-qr-dark.jpg</image>
+      <caption>Share a transfer with a QR code</caption>
     </screenshot>
     <screenshot>
-      <image>https://raw.githubusercontent.com/isyourbrainfoss/gator/main/data/screenshots/preferences.png</image>
-      <caption>Comprehensive settings for advanced configuration</caption>
+      <image>https://isyourbrainfoss.github.io/gator/images/receive-dark.jpg</image>
+      <caption>Receive a transfer by code</caption>
     </screenshot>
   </screenshots>
   

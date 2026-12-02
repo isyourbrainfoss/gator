@@ -378,15 +378,15 @@ class GatorApp(Adw.Application):
         kwargs: dict[str, Any] = {
             "application_name": APP_NAME,
             "version": APP_VERSION,
-            "developer_name": "Gator Contributors",
+            "developer_name": "isyourbrainfoss",
             "website": "https://github.com/isyourbrainfoss/gator",
             "issue_url": "https://github.com/isyourbrainfoss/gator/issues",
-            "copyright": "© 2026 Gator Contributors",
+            "copyright": "© 2026 isyourbrainfoss",
             "license_type": Gtk.License.GPL_3_0,
             "comments": comments,
             "application_icon": APP_ID,
-            "developers": ["Gator Contributors"],
-            "designers": ["Gator Contributors"],
+            "developers": ["isyourbrainfoss"],
+            "designers": ["isyourbrainfoss"],
         }
 
         def bind(about: Any) -> None:

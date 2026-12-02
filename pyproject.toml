@@ -10,7 +10,7 @@ readme = "README.md"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 authors = [
-    {name = "Gator Contributors"}
+    {name = "isyourbrainfoss"}
 ]
 classifiers = [
     "Development Status :: 4 - Beta",

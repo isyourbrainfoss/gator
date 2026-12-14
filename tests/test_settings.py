@@ -20,13 +20,13 @@ def test_defaults_present():
 
 
 def test_bundled_croc_version_pin():
-    assert S.BUNDLED_CROC_VERSION == "11.6.9"
+    assert S.BUNDLED_CROC_VERSION == "11.7.2"
     root = Path(__file__).resolve().parents[1]
     archive = (
         "https://github.com/schollz/croc/archive/refs/tags/"
         f"v{S.BUNDLED_CROC_VERSION}.tar.gz"
     )
-    sha = "ddb929d6c95c4ca49b250f6f03c9ff4c95b8adb1e44ae8d9430363f5e4cf5235"
+    sha = "c1da05749622cc3fdf9a16f793c2714fb23ce6faf8eef13607bb69b7770996d6"
     for name in ("org.gator.Gator.yml", "org.gator.Gator.devel.yml"):
         text = (root / name).read_text()
         assert archive in text
@@ -38,11 +38,11 @@ def test_bundled_croc_version_pin():
 
 
 def test_parse_croc_version_output():
-    assert S.parse_croc_version_output("croc version v11.6.9\n") == "11.6.9"
-    assert S.parse_croc_version_output("croc version 11.6.9") == "11.6.9"
-    assert S.parse_croc_version_output("  croc version v11.6.9  ") == "11.6.9"
-    assert S.parse_croc_version_output("croc version v11.6.9-1-gabcdef") == (
-        "11.6.9-1-gabcdef"
+    assert S.parse_croc_version_output("croc version v11.7.2\n") == "11.7.2"
+    assert S.parse_croc_version_output("croc version 11.7.2") == "11.7.2"
+    assert S.parse_croc_version_output("  croc version v11.7.2  ") == "11.7.2"
+    assert S.parse_croc_version_output("croc version v11.7.2-1-gabcdef") == (
+        "11.7.2-1-gabcdef"
     )
     assert S.parse_croc_version_output("") is None
     assert S.parse_croc_version_output("croc: command not found") is None
@@ -50,8 +50,8 @@ def test_parse_croc_version_output():
 
 def test_format_croc_version_label():
     S.set_runtime_croc_version(None)
-    assert S.format_croc_version_label("croc version v11.6.9") == "croc v11.6.9"
-    assert S.format_croc_version_label("croc version 11.6.9\n") == "croc v11.6.9"
+    assert S.format_croc_version_label("croc version v11.7.2") == "croc v11.7.2"
+    assert S.format_croc_version_label("croc version 11.7.2\n") == "croc v11.7.2"
     assert S.format_croc_version_label("11.6.5") == "croc v11.6.5"
     assert S.format_croc_version_label("v11.6.5") == "croc v11.6.5"
     assert S.format_croc_version_label(None) == f"croc v{S.BUNDLED_CROC_VERSION}"
@@ -65,30 +65,30 @@ def test_runtime_croc_version_overrides_pin():
     S.set_runtime_croc_version(None)
     try:
         assert S.get_runtime_croc_version() is None
-        assert S.croc_version_label() == "croc v11.6.9"
+        assert S.croc_version_label() == "croc v11.7.2"
         S.set_runtime_croc_version("croc version v11.6.5")
         assert S.get_runtime_croc_version() == "11.6.5"
         assert S.croc_version_label() == "croc v11.6.5"
         S.set_runtime_croc_version("not croc")
         assert S.get_runtime_croc_version() is None
-        assert S.croc_version_label() == "croc v11.6.9"
+        assert S.croc_version_label() == "croc v11.7.2"
     finally:
         S.set_runtime_croc_version(None)
 
 
 def test_about_text_includes_croc_version():
-    comments = S.about_comments("Secure file transfer made beautiful", "croc v11.6.9")
-    assert comments == "Secure file transfer made beautiful\ncroc v11.6.9"
-    assert comments.splitlines()[-1] == "croc v11.6.9"
-    debug = S.about_debug_info("1.6.4", True, False, "croc v11.6.9")
+    comments = S.about_comments("Secure file transfer made beautiful", "croc v11.7.2")
+    assert comments == "Secure file transfer made beautiful\ncroc v11.7.2"
+    assert comments.splitlines()[-1] == "croc v11.7.2"
+    debug = S.about_debug_info("1.6.4", True, False, "croc v11.7.2")
     assert "Gator 1.6.4\n" in debug
-    assert "croc v11.6.9\n" in debug
+    assert "croc v11.7.2\n" in debug
     assert "QR generate: True\n" in debug
     assert "QR scan: False\n" in debug
     # No runtime probe yet: comments and debug fall back to the pin.
     S.set_runtime_croc_version(None)
-    assert S.about_comments("Hello").endswith("\ncroc v11.6.9")
-    assert "croc v11.6.9" in S.about_debug_info("1.6.4", False, False)
+    assert S.about_comments("Hello").endswith("\ncroc v11.7.2")
+    assert "croc v11.7.2" in S.about_debug_info("1.6.4", False, False)
 
 
 def test_app_version_matches_project_metadata():

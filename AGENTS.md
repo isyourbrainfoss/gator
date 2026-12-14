@@ -59,7 +59,7 @@ gator
 
 ## Current Status
 
-See `TASKS.md` for the roadmap. Core app, Flatpak, and transfer reliability (honest success/fail, croc 11.6.9) are in tree. Optional later: Flathub, transfer history, real screenshots.
+See `TASKS.md` for the roadmap. Core app, Flatpak, and transfer reliability (honest success/fail, croc 11.7.2) are in tree. Optional later: Flathub, transfer history, real screenshots.
 
 ## Testing Strategy
 

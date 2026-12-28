@@ -12,7 +12,7 @@ Core app, Flatpak, and CI are in place. **v1.6.2** bundles croc 11.5.4 and parse
 - Modular GTK4/libadwaita app (`app`, `window`, pages, `transfer`, `settings`, `preferences`)
 - `Gio.Subprocess` transfers with `\r`/`\n` progress parsing
 - GSettings + JSON fallback; empty croc defaults + legacy relay migration
-- Flatpak bundles croc **v11.6.9**; GitHub Pages repo (x86_64 + aarch64)
+- Flatpak bundles croc **v11.7.5**; GitHub Pages repo (x86_64 + aarch64)
 - Meson, desktop, metainfo, CI (black/ruff/mypy/pytest)
 - Unit tests: settings, transfer, qr, theme
 
@@ -43,6 +43,9 @@ Core app, Flatpak, and CI are in place. **v1.6.2** bundles croc 11.5.4 and parse
 - [x] Keyboard shortcuts, desktop notifications when unfocused, a11y `update_property`
 - [x] Preferences: editable rows, reset confirmation, hash `highway`/`xxhash`
 - [x] Version strings synced to 1.6.0
+
+### Unreleased — croc 11.7.5
+- [x] Bundled croc 11.6.9 → **11.7.5** (11.7.0: experimental post-quantum handshake, default pake auto prefers PQ and stays compatible with SPAKE2 peers; bracketed IPv6 relay addresses; remembered ask/confirm/quiet restored on send. 11.7.1: public-relay sends no longer print --relay in the receive command. 11.7.2: donation banner no longer breaks croc --version. 11.7.3–11.7.5: stored-download resume, remember fixes, banner improvements, keepalive, folder counts with --exclude, relay validation). Send/receive flags used by Gator are unchanged. --curve still exists and now selects SPAKE2.
 
 ### Unreleased — croc 11.6.9
 - [x] Bundled croc 11.6.7 → **11.6.9** (11.6.8: symlink handling incl. `--zip`, relay admission check before forwarding peer data, remembered send/receive options restored, `--zip` naming for `.`/`..`; 11.6.9: remembered zip/upload-limit options, public relay pool, deps; Go 1.27.4). Send/receive flags and progress output are unchanged. New opt-in `--confirm` (SAS verification words): Gator does not pass it, but a peer that uses `--confirm` makes croc prompt on stdin, which Gator cannot answer yet.
